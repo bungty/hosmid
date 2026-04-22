@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title></title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/febicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <link href="assets/css/main.css" rel="stylesheet">
+  <script src="assets/js/main.js"></script>
+</head>
+
+<body>
+
+
+    <style>
+        /* ===== TOP BAR ===== */
+        /* TOP BAR */
+        .top-bar {
+            background: #027a4a;
+            color: #fff;
+            font-size: 14px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 42px;
+            z-index: 1060;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 0.2rem 0;
+            transition: all 0.4s ease;
+
+            position: fixed;
+            top: 42px;
+            width: 100%;
+            z-index: 1050;
+        }
+
+        /* BODY OFFSET (DESKTOP) */
+        body {
+            padding-top: 122px;
+            /* 42px topbar + ~80px navbar */
+        }
+
+        /* ===== MARQUEE ===== */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 14s linear infinite;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* ===== SOCIAL ===== */
+        .top-social a {
+            color: #fff;
+            margin-left: 12px;
+            font-size: 16px;
+        }
+
+
+        @media (max-width: 991.98px) {
+
+            /* Topbar already hidden by d-none d-lg-block */
+
+            .navbar {
+                top: 0;
+                /* 🔥 navbar goes to top */
+            }
+
+            body {
+                padding-top: 80px;
+                /* only navbar height */
+            }
+        }
+    </style>
+
+    <!-- DESKTOP ONLY -->
+    <div class="top-bar d-none d-lg-block">
+        <div class="container h-100">
+            <div class="row align-items-center h-100">
+                <div class="col-lg-4">
+                    <i class="bi bi-envelope-fill me-2"></i> info@hosmidhospital.com
+                    <span class="mx-2">|</span>
+                    <i class="bi bi-telephone-fill me-2"></i>+91 9821574162
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="marquee">
+                        <span>Welcome to Hosmid Hospital – Caring for Life, Every Day</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-end top-social">
+                    <a href="https://wa.me/+919821574162"><i class="bi bi-whatsapp"></i></a>
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <style>
+        /* Desktop size */
+        .logo-img {
+            height: 60px;
+            /* desktop default height */
+            transition: height 0.3s ease;
+        }
+
+        /* Mobile devices */
+        @media (max-width: 576px) {
+            .logo-img {
+                height: 90px !important;
+                /* smaller logo for mobile */
+            }
+        }
+    </style>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <img src="assets/img/logo.png" alt="Hosmid Hospital" class="me-2 logo-img">
+                <!-- <span>Hosmid Hospital</span> -->
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav m-auto">
+                    <li class="nav-item"><a class='nav-link' href='index.html'>Home</a></li>
+                    <li class="nav-item"><a class='nav-link' href='about-us.html'>About Us</a></li>
+                    <li class="nav-item"><a class='nav-link' href='our-services.html'>Our Services</a></li>
+                    <li class="nav-item"><a class='nav-link' href='hospitals.html'>Hospitals</a></li>
+                    <li class="nav-item"><a class='nav-link' href='insurance.html'>Insurance</a></li>
+					<li class="nav-item"><a class='nav-link' href='plans.html'>Plans</a></li>
+                    <li class="nav-item"><a class='nav-link' href='contact-us.html'>Contact Us</a></li>
+                </ul>
+                <a href="#" class="btn btn-enquiry">Enquire Now</a>
+            </div>
+
+
+        </div>
+    </nav>
+
+
+    <!-- banner start -->
+    <style>
+        #about-banner {
+            background: url('assets/img/abt-banner.html') center center/cover no-repeat;
+            position: relative;
+            z-index: 1;
+            min-height: 400px;
+            /* default desktop height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* vertical center content */
+        }
+
+        /* Responsive heights */
+        @media (min-width: 768px) {
+            #about-banner {
+                min-height: 500px;
+                /* tablets */
+            }
+        }
+
+        @media (min-width: 1200px) {
+            #about-banner {
+                min-height: 300px;
+                /* large desktops */
+            }
+        }
+
+        /* Optional: overlay for text readability */
+        #about-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            /* subtle dark overlay */
+            z-index: 1;
+        }
+
+        /* Banner content */
+        #about-banner .container {
+            position: relative;
+            z-index: 2;
+            /* above overlay */
+        }
+
+
+        #about-banner h1 {
+            position: relative;
+            z-index: 2;
+        }
+
+        #about-banner .breadcrumb {
+            position: relative;
+            z-index: 2;
+            font-size: 0.9rem;
+        }
+
+        #about-banner .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+    <!-- About Us Banner Section -->
+    <section id="about-banner" class="py-5 position-relative bg-primary text-white">
+        <div class="container text-center">
+            <h1 class="display-5 fw-bold mb-3">About Us</h1>
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0 bg-transparent p-0">
+                    <li class="breadcrumb-item"><a class='text-white text-decoration-none' href='index.html'>Home</a>
+                    </li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">About Us</li>
+                </ol>
+            </nav>
+        </div>
+        <!-- Optional decorative shape -->
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(72, 72, 72, 0.2); z-index:0;">
+        </div>
+    </section>
+
+
+
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="about-image float-animation">
+                        <img src="assets/img/about2.html" alt="About Hosmid" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="display-4 fw-bold mb-4">About Hosmid Hospital</h2>
+                    <p class="lead mb-4 text-muted">Established with the vision "Together Towards Better Health," Hosmid
+                        Hospital combines advanced medical technology, compassionate care, and affordability to serve
+                        the Gurugram community and beyond.</p>
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-3" style="font-size: 2rem;"></i>
+                                <div>
+                                    <h5 class="fw-bold">Patient First</h5>
+                                    <p class="mb-0 text-muted">Personalized care approach</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-3" style="font-size: 2rem;"></i>
+                                <div>
+                                    <h5 class="fw-bold">World-Class</h5>
+                                    <p class="mb-0 text-muted">International standards</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-lg"
+                        style="background: var(--gradient); color: white; border-radius: 50px; padding: 1rem 2.5rem;">Get
+                        In Touch</a>
+                </div>
+            </div>
+
+          <!-- Extra About Description -->
+<div class="row mt-5">
+    <div class="col-12">
+        <p class="text-muted lead" style="line-height:1.8; font-size:1.05rem;">
+            At Hosmid Hospital, we believe that quality healthcare is a fundamental right. Our mission is to provide 
+            accessible, affordable, and advanced medical services to the community. We combine cutting-edge technology 
+            with a compassionate approach, ensuring every patient receives personalized care from diagnosis to recovery.
+        </p>
+        <p class="text-muted lead" style="line-height:1.8; font-size:1.05rem;">
+            Our team of highly skilled doctors, specialists, and healthcare professionals work together to maintain 
+            international standards of medical care. We specialize in multiple disciplines including cardiology, 
+            neurology, orthopedics, pediatrics, and more, ensuring that the Gurugram community and surrounding areas 
+            receive holistic medical attention under one roof.
+        </p>
+        <p class="text-muted lead" style="line-height:1.8; font-size:1.05rem;">
+            Beyond treatment, Hosmid Hospital is committed to community health programs, preventive care initiatives, 
+            and wellness education. We continuously invest in technology, training, and infrastructure to provide a 
+            world-class healthcare experience while keeping the patient’s comfort, safety, and well-being at the center 
+            of everything we do.
+        </p>
+    </div>
+</div>
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <style>
+        /* Footer */
+        .footer {
+            background-color: #027A4A;
+            color: #fff;
+            padding: 60px 0 20px;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #22C080;
+        }
+
+        .footer .logo-container {
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .footer .social-icons a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #333;
+            transition: 0.3s;
+        }
+
+        .footer .social-icons a:hover {
+            background-color: #ffffff;
+        }
+
+        .footer h5 {
+            margin-bottom: 15px;
+        }
+
+        .footer p,
+        .footer ul li {
+            color: #ffffff;
+        }
+
+        /* Floating Buttons */
+        .floating-left {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .floating-left a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background-color: #25D366;
+            /* WhatsApp green */
+            color: #fff;
+            border-radius: 50%;
+            font-size: 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        .floating-left a.call-btn {
+            background-color: #1E90FF;
+            /* Blue for call */
+        }
+
+        .floating-left a:hover {
+            transform: scale(1.1);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: #22C080;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1);
+        }
+    </style>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <!-- Logo & About -->
+                <div class="col-lg-3 col-md-12 mb-4 text-center text-lg-start">
+                    <a class='logo-container' href='index.html'>
+                        <img src="assets/img/logo2.png" style="border-radius: 20px;" height="120"
+                            alt="Hosmid Hospital Logo">
+                    </a>
+                    <p class="text-white">Together Towards Better Health. Providing world-class healthcare with
+                        compassion and excellence.
+                    </p>
+                    <div class="d-flex gap-2 social-icons justify-content-center justify-content-lg-start mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href='index.html'><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href='about-us.html'><i class="fas fa-info-circle me-2"></i>About</a></li>
+                        <li><a href='our-services.html'><i class="fas fa-concierge-bell me-2"></i>Our Services</a></li>
+                        <li><a href='hospitals.html'><i class="fas fa-concierge-bell me-2"></i>Hospitals</a></li>
+                        <li><a href='insurance.html'><i class="fas fa-concierge-bell me-2"></i>Insurance</a></li>
+                        <li><a href='contact-us.html'><i class="fas fa-concierge-bell me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Our Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#"><i class="fas fa-ambulance me-2"></i>Emergency Care</a></li>
+                        <li><a href="#"><i class="fas fa-heartbeat me-2"></i>Cardiology</a></li>
+                        <li><a href="#"><i class="fas fa-brain me-2"></i>Neurology</a></li>
+                    </ul>
+                </div>
+
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <p class="mb-2">
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        <a>
+                        
+                            Magrath Road (Main Branch):
+
+45, Magrath
+
+Rd, Ashok Nagar, Bengaluru, Karnataka 560025.
+<br>
+Kalyan Nagar: HOSMAT Hospital, Bangalore.
+<br>
+Sadashivanagar: HOSMAT Hospital, Bangalore
+                        </a>
+                    </p>
+                    <p class="mb-2">
+                        <i class="fas fa-phone me-2"></i>
+                        <a href="tel:+919821574162" class="text-decoration-none ">+91 9821574162</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope me-2"></i>
+                        <a href="mailto:info@hosmidhospital.com"
+                            class="text-decoration-none ">info@hosmidhospital.com</a>
+                    </p>
+                </div>
+
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="text-center text-muted">
+                <p>&copy; 2026 Hosmid Hospital. All rights reserved. | Gurugram, Haryana, India</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp & Call Buttons -->
+    <div class="floating-left">
+        <a href="https://wa.me/+919821574162" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:+919821574162" class="call-btn"><i class="fas fa-phone"></i></a>
+    </div>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'});">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+
+
+    <!-- Scripts -->
+    <script src="assets/js/protect.js"></script>
+    <script src="../cdn.jsdelivr.net/npm/bootstrap%405.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../cdn.jsdelivr.net/npm/swiper%4011/swiper-bundle.min.js"></script>
+    <script>
+        // Hero Swiper
+        const swiper = new Swiper('.hero-swiper', {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            effect: 'fade',
+            fadeEffect: { crossFade: true },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('service-card')) {
+                        entry.target.style.animation = 'slideInUp 0.8s ease forwards';
+                    }
+                    if (entry.target.closest('.stats-section')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.service-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        observer.observe(document.querySelector('.stats-section'));
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+
+    <!-- Footer me daalne ke liye JS + Canvas Sparkle effect -->
+
+    <script>
+        // Create canvas and append to body
+        const canvas = document.createElement('canvas');
+        canvas.id = 'sparkleCanvas';
+        canvas.style.position = 'fixed';
+        canvas.style.top = 0;
+        canvas.style.left = 0;
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.pointerEvents = 'none'; // so clicks work
+        canvas.style.zIndex = 9999; // above everything
+        document.body.appendChild(canvas);
+
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        // Sparkle particles
+        const particles = [];
+        const particleCount = 100;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2 + 1,
+                dx: (Math.random() - 0.5) * 0.5,
+                dy: (Math.random() - 0.5) * 0.5,
+                alpha: Math.random()
+            });
+        }
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // Animation loop
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.x += p.dx;
+                p.y += p.dy;
+                p.alpha += (Math.random() - 0.5) * 0.02;
+                if (p.alpha < 0) p.alpha = 0;
+                if (p.alpha > 1) p.alpha = 1;
+
+                // Wrap around edges
+                if (p.x > width) p.x = 0;
+                if (p.x < 0) p.x = width;
+                if (p.y > height) p.y = 0;
+                if (p.y < 0) p.y = height;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(34,192,128,${p.alpha})`; // hospital green sparkle
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+
+
+</body>
+
+
+<!-- Mirrored from hosmid.netlify.app/about-us by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 16 Jan 2026 05:43:50 GMT -->
+
+<!-- Mirrored from vikatatechnologies.in/homsid/hosmid.netlify.app/about-us.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 05 Mar 2026 08:25:05 GMT -->
+</html>
